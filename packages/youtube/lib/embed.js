@@ -191,6 +191,9 @@ function validateThumbnailSize(inputString = thumbnails.defaultSize) {
  * @returns {string} - Video title, with fallback to plugin default
  */
 async function __getYouTubeTitleViaOembed(id, options) {
+  // Playlist-only URLs have no video ID, so oEmbed fetch fails.
+  if (!id) return options.title;
+
   const cacheDuration = options.titleOptions.cacheDuration;
   const url = `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${id}&format=json`;
   try {
