@@ -287,3 +287,9 @@ test(`Stringify URL params returns expected string in lite mode, multiple values
 	assert.equal(stringifyUrlParams(o), 'autoplay=1&amp;rel=0');
 });
 
+
+// Test title escaping: real title contains raw quotes (`"`) and an ampersand (`&`).
+test(`Build embed lite mode, downloaded title is escaped for the title attribute`, async () => {
+	const out = await embed(extract('<p>https://www.youtube.com/watch?v=N9qYF9DZPdw</p>'), override({lite: {responsive: true}, titleOptions: {download: true}}), 0);
+	assert.ok(out.includes(' title="&#34;Weird Al&#34; Yankovic - White &#38; Nerdy (Official 4K Video)">'), out);
+});

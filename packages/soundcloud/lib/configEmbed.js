@@ -5,13 +5,13 @@ module.exports = function(str, options) {
     options.visual = false
     options.height = 166
   }
-  
+
   // get the iframe src as provided by SoundCloud
   let [, src] = str.match(/src="(.+?)"/);
-  
+
   // parse the "url" param to get the track URL
   let embedUrl = new URL(src).searchParams.get('url');
-  
+
   // compile the player params
   let params = '';
   for ( let option in options ){
@@ -26,9 +26,19 @@ module.exports = function(str, options) {
 
   // build the embed HTML
   let out = `<div class="${options.embedClass}">`;
-      out += `<iframe title="${options.iframeTitle}" width="${options.width}" height="${options.height}" scrolling="no" frameborder="no" allow="autoplay" `;
+      out += `<iframe title="${__escapeHtml(options.iframeTitle)}" width="${options.width}" height="${options.height}" scrolling="no" frameborder="no" allow="autoplay" `;
       out += `src="https://w.soundcloud.com/player/?url=${encodeURIComponent(embedUrl)}&${params}"></iframe>`;
       out += `</div>`;
 
   return out;
+}
+
+	/**
+ * Escape HTML special characters in a string for safe insertion into HTML
+ * @private
+ * @param {string} str The string to escape
+ * @returns {string} The escaped string
+ */
+function __escapeHtml(str) {
+	return String(str).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 }
