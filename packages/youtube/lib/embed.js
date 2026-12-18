@@ -52,7 +52,8 @@ async function defaultEmbed(url, options){
   let out = `<div id="${id ?? playlist}" class="${options.embedClass}" `;
   out += `style="${options.cssWrapper}">`;
   out += `<iframe style="${options.cssIframe}"`;
-  out += ` width="100%" height="100%" frameborder="0" title="${title}"`;
+  out += ` width="100%" height="100%" frameborder="0"`;
+	out += ` title="${__escapeHtml(title)}"`;
   out += ` src="${embedSrc}"`;
   out += ` allow="${options.allowAttrs}"`;
   out += `${options.allowFullscreen ? ' allowfullscreen' : ''}`;
@@ -105,7 +106,7 @@ async function liteEmbed(url, options, index) {
 		// If fetching oEmbed fails for any reason, it falls back to the configured default title.
 		// So only set the title if it's different from the default.
 		if ( oembedTitle !== options.title) {
-			title =  ` title="${oembedTitle}"`;
+			title =  ` title="${__escapeHtml(oembedTitle)}"`;
 		}
 	}
 
@@ -269,6 +270,16 @@ function __getParamsFromUrl(url) {
  */
 function __removeEscapedAmpersands(url) {
   return url.replace(/&amp;/g, "&");
+}
+
+/**
+ * Escape HTML special characters in a string for safe insertion into HTML
+ * @private
+ * @param {string} str The string to escape
+ * @returns {string} The escaped string
+ */
+function __escapeHtml(str) {
+	return String(str).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 }
 
 /**

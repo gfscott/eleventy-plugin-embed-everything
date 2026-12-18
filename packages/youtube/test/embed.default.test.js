@@ -104,3 +104,9 @@ test(`Build embed default mode, short link with override start time via URL`, as
     '<div id="hIs5StN8J-0" class="eleventy-plugin-youtube-embed" style="position:relative;width:100%;padding-top: 56.25%;"><iframe style="position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;" width="100%" height="100%" frameborder="0" title="Embedded YouTube video" src="https://www.youtube-nocookie.com/embed/hIs5StN8J-0?start=30" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'
   );
 });
+
+// Test title escaping: real title contains raw quotes (`"`) and an ampersand (`&`).
+test(`Build embed default mode, downloaded title is escaped for the title attribute`, async () => {
+  const out = await embed(extract('<p>https://www.youtube.com/watch?v=N9qYF9DZPdw</p>'), override({titleOptions: { download: true }}));
+  assert.ok(out.includes('title="&#34;Weird Al&#34; Yankovic - White &#38; Nerdy (Official 4K Video)"'), out);
+});
