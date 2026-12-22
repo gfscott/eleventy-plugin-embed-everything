@@ -1,5 +1,12 @@
 # eleventy-plugin-embed-soundcloud
 
+## 1.2.12
+
+### Patch Changes
+
+- Bump @11ty/eleventy-fetch from 5.1.2 to 5.1.3 ([#437](https://github.com/gfscott/eleventy-plugin-embed-everything/pull/437))
+- Escape title strings downloaded via oEmbed ([#479](https://github.com/gfscott/eleventy-plugin-embed-everything/pull/479))
+
 ## 1.2.11
 
 ### Patch Changes
