@@ -1,49 +1,34 @@
-import { setupServer } from 'msw/node'
-import { http, HttpResponse } from 'msw'
+const statuses = 'https://social.vivaldi.net/api/v1/statuses/';
+const oembed = 'https://fosstodon.org/api/oembed?url=';
+const posts = 'https://fosstodon.org/@eleventy/';
 
 // This simulates the real error returned by the Mastodon API
-const mastodonApiError = {
-	"error":"Record not found"
-}
+const notFound = () => Response.json({ error: 'Record not found' }, { status: 404 });
 
-// Handlers
-const restHandlers = [
-	http.get('https://social.vivaldi.net/api/v1/statuses/:id', ({ params }) => {
-
-		// Non-existent status
-		if (params.id === '000000000000000000') {
-			return HttpResponse.json(mastodonApiError, { status: 404 })
-		}
+export async function fakeFetch(url) {
+	switch (url) {
+		// Existing status
+		case `${statuses}123`:
+			return Response.json({ url: `${posts}123` });
 
 		// Status exists, but this will simulate a failing oembed response below
-		if (params.id === '111111111111111111') {
-			return HttpResponse.json({"url": "https://fosstodon.org/@eleventy/111111111111111111"})
-		}
-
-		// Existing status
-		return HttpResponse.json({"url": "https://fosstodon.org/@eleventy/113198584376721364"})
-	}),
-
-
-	http.get('https://fosstodon.org/api/oembed', ({request}) => {
-		const url = new URL(request.url);
-		const statusUrl = url.searchParams.get('url');
-
-		// Non-existent status returns 404
-		if (statusUrl === 'https://fosstodon.org/@eleventy/000000000000000000') {
-			return HttpResponse.json(mastodonApiError, { status: 404 })
-		}
-
-		// Existing status, but this simulates a failing oembed response.
-		// TODO: In reality this is probably more like a network error/timeout but it'll do for now
-		if (statusUrl === 'https://fosstodon.org/@eleventy/111111111111111111') {
-			return HttpResponse.json(mastodonApiError, { status: 404 })
-		}
+		case `${statuses}500`:
+			return Response.json({ url: `${posts}500` });
 
 		// Success. Production endpoints return more, but the HTML string
 		// is the only data that actually gets used and it's really long.
-		return HttpResponse.json({"html": "OEMBED_HTML"})
-	}),
-]
+		case `${oembed}${posts}123`:
+			return Response.json({ html: 'OEMBED_HTML' });
 
-export const server = setupServer(...restHandlers)
+		// Network failure: real fetch rejects with a TypeError instead of returning a response
+		case `${oembed}${posts}500`:
+			throw new TypeError('fetch failed');
+
+		// Non-existent status
+		case `${statuses}404`:
+		case `${oembed}${posts}404`:
+			return notFound();
+	}
+
+	throw new Error(`Unmocked request: ${url}`);
+}
