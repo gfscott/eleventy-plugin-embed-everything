@@ -1,0 +1,25 @@
+name: oEmbed canary
+permissions:
+  contents: read
+on:
+  schedule:
+    - cron: "17 13 * * *" # daily
+  workflow_dispatch:
+jobs:
+  canary:
+    name: Check live oEmbed responses
+    runs-on: ubuntu-latest
+    # Only runs in the main repo, not in forks
+    if: github.repository == 'gfscott/eleventy-plugin-embed-everything'
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install pnpm and set up Node.js
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1
+        with:
+          runtime: node@26
+          cache: true
+      - name: Run canary
+        run: pnpm canary
