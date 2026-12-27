@@ -1,0 +1,212 @@
+exports[`bluesky: missing 1`] = `
+{
+  "status": 404
+}
+`;
+
+exports[`bluesky: post 1`] = `
+{
+  "status": 200,
+  "fields": [
+    "author_name",
+    "author_url",
+    "cache_age",
+    "height",
+    "html",
+    "provider_name",
+    "provider_url",
+    "type",
+    "version",
+    "width"
+  ],
+  "html": "<blockquote class=\\"bluesky-embed\\" data-bluesky-uri=\\"at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l\\" data-bluesky-cid=\\"…\\"><p lang=\\"en\\">…</p>…<a href=\\"https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur?ref_src=embed\\">…</a> <a href=\\"https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/post/3l6oveex3ii2l?ref_src=embed\\">…</a></blockquote><script async src=\\"https://embed.bsky.app/static/embed.js\\" charset=\\"utf-8\\"></script>"
+}
+`;
+
+exports[`mastodon: missing 1`] = `
+{
+  "status": 404
+}
+`;
+
+exports[`mastodon: status 1`] = `
+{
+  "status": 200,
+  "fields": [
+    "author_name",
+    "author_url",
+    "cache_age",
+    "height",
+    "html",
+    "provider_name",
+    "provider_url",
+    "type",
+    "version",
+    "width"
+  ],
+  "html": "<blockquote class=\\"mastodon-embed\\" data-embed-url=\\"https://fosstodon.org/@eleventy/114399876716509216/embed\\" style=\\"…\\"> <a href=\\"https://fosstodon.org/@eleventy/114399876716509216\\" target=\\"_blank\\" style=\\"…\\"> <svg xmlns=\\"http://www.w3.org/2000/svg\\" xmlns:xlink=\\"http://www.w3.org/1999/xlink\\" width=\\"32\\" height=\\"32\\" viewBox=\\"0 0 79 75\\"><path d=\\"…\\" fill=\\"currentColor\\"/></svg> <div style=\\"…\\">…</div> <div style=\\"…\\">…</div> </a> </blockquote> <script data-allowed-prefixes=\\"https://fosstodon.org/\\" async src=\\"https://fosstodon.org/embed.js\\"></script>"
+}
+`;
+
+exports[`soundcloud: artist 1`] = `
+{
+  "status": 200,
+  "fields": [
+    "author_name",
+    "author_url",
+    "description",
+    "height",
+    "html",
+    "provider_name",
+    "provider_url",
+    "thumbnail_url",
+    "title",
+    "type",
+    "version",
+    "width"
+  ],
+  "html": "<iframe width=\\"100%\\" height=\\"450\\" scrolling=\\"no\\" frameborder=\\"no\\" allow=\\"autoplay; encrypted-media\\" src=\\"https://w.soundcloud.com/player/?visual=true&url=https%3A%2F%2Fapi.soundcloud.com%2Fusers%2F24883142&show_artwork=true\\"></iframe>"
+}
+`;
+
+exports[`soundcloud: missing 1`] = `
+{
+  "status": 404
+}
+`;
+
+exports[`soundcloud: set 1`] = `
+{
+  "status": 200,
+  "fields": [
+    "author_name",
+    "author_url",
+    "description",
+    "height",
+    "html",
+    "provider_name",
+    "provider_url",
+    "thumbnail_url",
+    "title",
+    "type",
+    "version",
+    "width"
+  ],
+  "html": "<iframe width=\\"100%\\" height=\\"450\\" scrolling=\\"no\\" frameborder=\\"no\\" allow=\\"autoplay; encrypted-media\\" src=\\"https://w.soundcloud.com/player/?visual=true&url=https%3A%2F%2Fapi.soundcloud.com%2Fplaylists%2F284902110&show_artwork=true\\"></iframe>"
+}
+`;
+
+exports[`soundcloud: track 1`] = `
+{
+  "status": 200,
+  "fields": [
+    "author_name",
+    "author_url",
+    "description",
+    "height",
+    "html",
+    "provider_name",
+    "provider_url",
+    "thumbnail_url",
+    "title",
+    "type",
+    "version",
+    "width"
+  ],
+  "html": "<iframe width=\\"100%\\" height=\\"400\\" scrolling=\\"no\\" frameborder=\\"no\\" allow=\\"autoplay; encrypted-media\\" src=\\"https://w.soundcloud.com/player/?visual=true&url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F706125730&show_artwork=true\\"></iframe>"
+}
+`;
+
+exports[`twitter: lang=es 1`] = `
+{
+  "status": 200,
+  "fields": [
+    "author_name",
+    "author_url",
+    "cache_age",
+    "height",
+    "html",
+    "provider_name",
+    "provider_url",
+    "type",
+    "url",
+    "version",
+    "width"
+  ],
+  "html": "<blockquote class=\\"twitter-tweet\\" data-lang=\\"es\\"><p lang=\\"en\\" dir=\\"ltr\\">…</p>…<a href=\\"https://x.com/SaraSoueidan/status/1289865845053652994?ref_src=twsrc%5Etfw\\">…</a></blockquote>\\n<script async src=\\"https://platform.x.com/widgets.js\\" charset=\\"utf-8\\"></script>\\n\\n"
+}
+`;
+
+exports[`twitter: missing 1`] = `
+{
+  "status": 404
+}
+`;
+
+exports[`twitter: reply, hide_thread 1`] = `
+{
+  "status": 200,
+  "fields": [
+    "author_name",
+    "author_url",
+    "cache_age",
+    "height",
+    "html",
+    "provider_name",
+    "provider_url",
+    "type",
+    "url",
+    "version",
+    "width"
+  ],
+  "html": "<blockquote class=\\"twitter-tweet\\" data-conversation=\\"none\\"><p lang=\\"en\\" dir=\\"ltr\\">…</p>…<a href=\\"https://x.com/juanstoppa/status/1289865999425167360?ref_src=twsrc%5Etfw\\">…</a></blockquote>\\n<script async src=\\"https://platform.x.com/widgets.js\\" charset=\\"utf-8\\"></script>\\n\\n"
+}
+`;
+
+exports[`twitter: tweet 1`] = `
+{
+  "status": 200,
+  "fields": [
+    "author_name",
+    "author_url",
+    "cache_age",
+    "height",
+    "html",
+    "provider_name",
+    "provider_url",
+    "type",
+    "url",
+    "version",
+    "width"
+  ],
+  "html": "<blockquote class=\\"twitter-tweet\\"><p lang=\\"en\\" dir=\\"ltr\\">…</p>…<a href=\\"https://x.com/SaraSoueidan/status/1289865845053652994?ref_src=twsrc%5Etfw\\">…</a></blockquote>\\n<script async src=\\"https://platform.x.com/widgets.js\\" charset=\\"utf-8\\"></script>\\n\\n"
+}
+`;
+
+exports[`youtube: missing 1`] = `
+{
+  "status": 404
+}
+`;
+
+exports[`youtube: video 1`] = `
+{
+  "status": 200,
+  "fields": [
+    "author_name",
+    "author_url",
+    "height",
+    "html",
+    "provider_name",
+    "provider_url",
+    "thumbnail_height",
+    "thumbnail_url",
+    "thumbnail_width",
+    "title",
+    "type",
+    "version",
+    "width"
+  ],
+  "html": "<iframe width=\\"200\\" height=\\"113\\" src=\\"https://www.youtube.com/embed/hIs5StN8J-0?feature=oembed\\" frameborder=\\"0\\" allow=\\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\\" referrerpolicy=\\"strict-origin-when-cross-origin\\" allowfullscreen title=\\"…\\"></iframe>"
+}
+`;

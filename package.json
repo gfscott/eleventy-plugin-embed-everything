@@ -9,6 +9,8 @@
     "coverage": "pnpm -r coverage",
     "dev": "pnpm -r dev",
     "test": "pnpm -r test",
+    "canary": "node --test canary/oembed.js",
+    "canary:update": "node --test --test-update-snapshots canary/oembed.js",
     "release": "changeset publish"
   },
   "license": "MIT",
