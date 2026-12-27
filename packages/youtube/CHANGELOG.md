@@ -1,5 +1,14 @@
 # eleventy-plugin-youtube-embed
 
+## 1.13.3
+
+### Patch Changes
+
+- Skip title downloading for playlist-only URLs ([#480](https://github.com/gfscott/eleventy-plugin-embed-everything/pull/480))
+- Bump @11ty/eleventy-fetch from 5.1.2 to 5.1.3 ([#437](https://github.com/gfscott/eleventy-plugin-embed-everything/pull/437))
+- Escape title strings downloaded via oEmbed ([#479](https://github.com/gfscott/eleventy-plugin-embed-everything/pull/479))
+- Bump lite-youtube-embed from 0.3.4 to 0.4.0 ([#471](https://github.com/gfscott/eleventy-plugin-embed-everything/pull/471))
+
 ## 1.13.2
 
 ### Patch Changes
