@@ -1,10 +1,26 @@
 const test = require("node:test");
+const {mkdtempSync} = require("node:fs");
+const {tmpdir} = require("node:os");
+const {join} = require("node:path");
 const assert = require("node:assert/strict");
 const merge = require("deepmerge");
 const extractMatch = require("../lib/extractMatch.js");
 const buildEmbed = require("../lib/buildEmbed.js");
 const pluginDefaults = require("../lib/pluginDefaults.js");
 const validStrings = require("./_validStrings.js");
+const fakeFetch = require("./_mocking.js");
+
+// Fresh fetch cache per run, so an earlier run can't answer for the mock
+process.chdir(mkdtempSync(join(tmpdir(), "embed-test-")));
+
+test.beforeEach(() => {
+	test.mock.method(globalThis, "fetch", fakeFetch);
+	test.mock.method(console, "error", () => undefined);
+});
+test.afterEach(() => test.mock.restoreAll());
+
+// The `url` param as it appears in the oEmbed request
+const tweetParam = "url=https%3A%2F%2Ftwitter.com%2FSaraSoueidan%2Fstatus%2F1289865845053652994";
 
 /**
  * TEST: Build script returns expected HTML string, given valid input and default options
@@ -280,7 +296,7 @@ validStrings.forEach(function(obj) {
 			const idealCase = `<p>${obj.str}</p>`;
 			const tweetObj = extractMatch(idealCase);
 			const output = await buildEmbed(tweetObj, oEmbedOption, 0);
-			const expected = '<div class="eleventy-plugin-embed-twitter"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">I&#39;ve been increasingly feeling like Grid or Flex has become the new Tabs or Spaces.</p>&mdash; Sara Soueidan is on Bluesky (@SaraSoueidan) <a href="https://x.com/SaraSoueidan/status/1289865845053652994?ref_src=twsrc%5Etfw">August 2, 2020</a></blockquote>\n<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>\n\n</div>';
+			const expected = `<div class="eleventy-plugin-embed-twitter">OEMBED_HTML?${tweetParam}</div>`;
 			assert.equal(output, expected);
 		},
 	);
@@ -297,7 +313,7 @@ validStrings.forEach(function(obj) {
 			const idealCase = `<p>${obj.str}</p>`;
 			const tweetObj = extractMatch(idealCase);
 			const output = await buildEmbed(tweetObj, oEmbedOption, 1);
-			const expected = '<div class="eleventy-plugin-embed-twitter"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">I&#39;ve been increasingly feeling like Grid or Flex has become the new Tabs or Spaces.</p>&mdash; Sara Soueidan is on Bluesky (@SaraSoueidan) <a href="https://x.com/SaraSoueidan/status/1289865845053652994?ref_src=twsrc%5Etfw">August 2, 2020</a></blockquote>\n\n</div>';
+			const expected = `<div class="eleventy-plugin-embed-twitter">OEMBED_HTML?omit_script=true&${tweetParam}</div>`;
 			assert.equal(output, expected);
 		},
 	);
@@ -322,7 +338,7 @@ validStrings.forEach(function(obj) {
 			const idealCase = `<p>${obj.str}</p>`;
 			const tweetObj = extractMatch(idealCase);
 			const output = await buildEmbed(tweetObj, oEmbedOption, 0);
-			const expected = '<div class="eleventy-plugin-embed-twitter"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">I&#39;ve been increasingly feeling like Grid or Flex has become the new Tabs or Spaces.</p>&mdash; Sara Soueidan is on Bluesky (@SaraSoueidan) <a href="https://x.com/SaraSoueidan/status/1289865845053652994?ref_src=twsrc%5Etfw">August 2, 2020</a></blockquote>\n\n</div>';
+			const expected = `<div class="eleventy-plugin-embed-twitter">OEMBED_HTML?omit_script=true&${tweetParam}</div>`;
 			assert.equal(output, expected);
 		},
 	);
@@ -345,7 +361,7 @@ validStrings.forEach(function(obj) {
 			const idealCase = `<p>${obj.str}</p>`;
 			const tweetObj = extractMatch(idealCase);
 			const output = await buildEmbed(tweetObj, oEmbedOption, 0);
-			const expected = '<div class="eleventy-plugin-embed-twitter"><blockquote class="twitter-tweet" data-theme="dark"><p lang="en" dir="ltr">I&#39;ve been increasingly feeling like Grid or Flex has become the new Tabs or Spaces.</p>&mdash; Sara Soueidan is on Bluesky (@SaraSoueidan) <a href="https://x.com/SaraSoueidan/status/1289865845053652994?ref_src=twsrc%5Etfw">August 2, 2020</a></blockquote>\n<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>\n\n</div>';
+			const expected = `<div class="eleventy-plugin-embed-twitter">OEMBED_HTML?theme=dark&${tweetParam}</div>`;
 			assert.equal(output, expected);
 		},
 	);
@@ -368,7 +384,7 @@ validStrings.forEach(function(obj) {
 			const idealCase = `<p>${obj.str}</p>`;
 			const tweetObj = extractMatch(idealCase);
 			const output = await buildEmbed(tweetObj, oEmbedOption, 0);
-			const expected = '<div class="eleventy-plugin-embed-twitter"><blockquote class="twitter-tweet" data-dnt="true"><p lang="en" dir="ltr">I&#39;ve been increasingly feeling like Grid or Flex has become the new Tabs or Spaces.</p>&mdash; Sara Soueidan is on Bluesky (@SaraSoueidan) <a href="https://x.com/SaraSoueidan/status/1289865845053652994?ref_src=twsrc%5Etfw">August 2, 2020</a></blockquote>\n<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>\n\n</div>';
+			const expected = `<div class="eleventy-plugin-embed-twitter">OEMBED_HTML?dnt=true&${tweetParam}</div>`;
 			assert.equal(output, expected);
 		},
 	);
@@ -391,7 +407,7 @@ validStrings.forEach(function(obj) {
 			const idealCase = `<p>${obj.str}</p>`;
 			const tweetObj = extractMatch(idealCase);
 			const output = await buildEmbed(tweetObj, oEmbedOption, 0);
-			const expected = '<div class="eleventy-plugin-embed-twitter"><blockquote class="twitter-tweet" align="center"><p lang="en" dir="ltr">I&#39;ve been increasingly feeling like Grid or Flex has become the new Tabs or Spaces.</p>&mdash; Sara Soueidan is on Bluesky (@SaraSoueidan) <a href="https://x.com/SaraSoueidan/status/1289865845053652994?ref_src=twsrc%5Etfw">August 2, 2020</a></blockquote>\n<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>\n\n</div>';
+			const expected = `<div class="eleventy-plugin-embed-twitter">OEMBED_HTML?align=center&${tweetParam}</div>`;
 			assert.equal(output, expected);
 		},
 	);
@@ -414,7 +430,7 @@ validStrings.forEach(function(obj) {
 			const idealCase = `<p>${obj.str}</p>`;
 			const tweetObj = extractMatch(idealCase);
 			const output = await buildEmbed(tweetObj, oEmbedOption, 0);
-			const expected = '<div class="eleventy-plugin-embed-twitter"><blockquote class="twitter-tweet" data-cards="hidden"><p lang="en" dir="ltr">I&#39;ve been increasingly feeling like Grid or Flex has become the new Tabs or Spaces.</p>&mdash; Sara Soueidan is on Bluesky (@SaraSoueidan) <a href="https://x.com/SaraSoueidan/status/1289865845053652994?ref_src=twsrc%5Etfw">August 2, 2020</a></blockquote>\n<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>\n\n</div>';
+			const expected = `<div class="eleventy-plugin-embed-twitter">OEMBED_HTML?hide_media=true&${tweetParam}</div>`;
 			assert.equal(output, expected);
 		},
 	);
@@ -440,36 +456,11 @@ validStrings.forEach(function(obj) {
 			const idealCase = `<p>${obj.str}</p>`;
 			const tweetObj = extractMatch(idealCase);
 			const output = await buildEmbed(tweetObj, oEmbedOption, 0);
-			const expected = '<div class="eleventy-plugin-embed-twitter"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">I&#39;ve been increasingly feeling like Grid or Flex has become the new Tabs or Spaces.</p>&mdash; Sara Soueidan is on Bluesky (@SaraSoueidan) <a href="https://x.com/SaraSoueidan/status/1289865845053652994?ref_src=twsrc%5Etfw">August 2, 2020</a></blockquote>\n<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>\n\n</div>';
+			const expected = `<div class="eleventy-plugin-embed-twitter">OEMBED_HTML?hide_thread=true&${tweetParam}</div>`;
 			assert.equal(output, expected);
 		},
 	);
 });
-
-/**
- * TEST: Build script returns expected oEmbed HTML string with conversations deactivated.
- * NOTE: If the tweet is NOT a response to another tweet, the oEmbed simply omits
- * the data-conversation="none" custom data-attribute in the returned HTML value.
- * In this case the single response tweet DOES have a custom data attribute.
- */
-
-test(
-	"Response tweet, cached oembed behavior, conversation deactivated for a response",
-	async () => {
-		const oEmbedOption = merge(
-			pluginDefaults,
-			{
-				cacheText: true,
-				conversation: "none",
-			},
-		);
-		const idealCase = "<p>https://twitter.com/juanstoppa/status/1289865999425167360</p>";
-		const tweetObj = extractMatch(idealCase);
-		const output = await buildEmbed(tweetObj, oEmbedOption, 0);
-		const expected = '<div class="eleventy-plugin-embed-twitter"><blockquote class="twitter-tweet" data-conversation="none"><p lang="en" dir="ltr">what is your preference?</p>&mdash; Juan Stoppa (@juanstoppa) <a href="https://x.com/juanstoppa/status/1289865999425167360?ref_src=twsrc%5Etfw">August 2, 2020</a></blockquote>\n<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>\n\n</div>';
-		assert.equal(output, expected);
-	},
-);
 
 /**
  * TEST: Build script returns expected oEmbed HTML string with custom language.
@@ -493,36 +484,11 @@ validStrings.forEach(function(obj) {
 			const idealCase = `<p>${obj.str}</p>`;
 			const tweetObj = extractMatch(idealCase);
 			const output = await buildEmbed(tweetObj, oEmbedOption, 0);
-			const expected = '<div class="eleventy-plugin-embed-twitter"><blockquote class="twitter-tweet" data-lang="es"><p lang="en" dir="ltr">I&#39;ve been increasingly feeling like Grid or Flex has become the new Tabs or Spaces.</p>&mdash; Sara Soueidan is on Bluesky (@SaraSoueidan) <a href="https://x.com/SaraSoueidan/status/1289865845053652994?ref_src=twsrc%5Etfw">2 de agosto de 2020</a></blockquote>\n<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>\n\n</div>';
+			const expected = `<div class="eleventy-plugin-embed-twitter">OEMBED_HTML?lang=es&${tweetParam}</div>`;
 			assert.equal(output, expected);
 		},
 	);
 });
-
-/**
- * TEST: Build script returns expected oEmbed HTML string with custom language.
- * NOTE: The `data-lang` value is independent of the language the Tweet
- * is written in. This test demonstrates a case where the user is setting
- * the embed `data-lang` value to match the language they typically
- * write Tweets in. See previous test for a variation on this.
- */
-test(
-	"Non-English tweet, cached oembed behavior, custom language",
-	async () => {
-		const oEmbedOption = merge(
-			pluginDefaults,
-			{
-				cacheText: true,
-				lang: "es",
-			},
-		);
-		const idealCase = "<p>https://twitter.com/ant_laguna/status/1250020567538905088</p>";
-		const tweetObj = extractMatch(idealCase);
-		const output = await buildEmbed(tweetObj, oEmbedOption, 0);
-		const expected = '<div class="eleventy-plugin-embed-twitter"><blockquote class="twitter-tweet" data-lang="es"><p lang="es" dir="ltr">\xa1Eso me pareci\xf3 a mi!</p>&mdash; Antonio Laguna \u30c4 (@ant_laguna) <a href="https://x.com/ant_laguna/status/1250020567538905088?ref_src=twsrc%5Etfw">14 de abril de 2020</a></blockquote>\n<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>\n\n</div>';
-		assert.equal(output, expected);
-	},
-);
 
 /**
  * TEST: Build script returns expected oEmbed HTML string with custom width.
@@ -541,7 +507,7 @@ validStrings.forEach(function(obj) {
 			const idealCase = `<p>${obj.str}</p>`;
 			const tweetObj = extractMatch(idealCase);
 			const output = await buildEmbed(tweetObj, oEmbedOption, 0);
-			const expected = '<div class="eleventy-plugin-embed-twitter"><blockquote class="twitter-tweet" data-width="325"><p lang="en" dir="ltr">I&#39;ve been increasingly feeling like Grid or Flex has become the new Tabs or Spaces.</p>&mdash; Sara Soueidan is on Bluesky (@SaraSoueidan) <a href="https://x.com/SaraSoueidan/status/1289865845053652994?ref_src=twsrc%5Etfw">August 2, 2020</a></blockquote>\n<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>\n\n</div>';
+			const expected = `<div class="eleventy-plugin-embed-twitter">OEMBED_HTML?maxwidth=325&${tweetParam}</div>`;
 			assert.equal(output, expected);
 		},
 	);
@@ -566,3 +532,13 @@ validStrings.forEach(function(obj) {
 		},
 	);
 });
+
+test(
+	"Returns unaltered URL if the oEmbed request itself fails",
+	async () => {
+		const oEmbedOption = merge(pluginDefaults, {cacheText: true});
+		const tweetObj = {userHandle: "SaraSoueidan", tweetId: "1289865845053652911"};
+		const output = await buildEmbed(tweetObj, oEmbedOption, 0);
+		assert.equal(output, "https://twitter.com/SaraSoueidan/status/1289865845053652911");
+	},
+);

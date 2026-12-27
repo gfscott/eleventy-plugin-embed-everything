@@ -92,3 +92,11 @@ test(
 		assert.deepEqual(output, expected);
 	},
 );
+
+test(
+	"Handle containing an underscore",
+	() => {
+		const str = "<p>https://twitter.com/ant_laguna/status/1250020567538905088</p>";
+		assert.deepEqual(extractMatch(str), {userHandle: "ant_laguna", tweetId: "1250020567538905088"});
+	},
+);
