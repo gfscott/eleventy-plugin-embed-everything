@@ -46,7 +46,7 @@ jobs:
       - name: Run coverage
         run: pnpm coverage
       - name: Upload coverage to Codecov.io
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32
         with:
           codecov_yml_path: ./codecov.yml
           version: v11.3.2
